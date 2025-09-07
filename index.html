@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>transcribe!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <h1 class="logo">transcribe!</h1>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Search Section -->
+            <div class="search-section">
+                <div class="search-container">
+                    <textarea 
+                        id="urlInput" 
+                        class="search-input" 
+                        placeholder="Paste YouTube, TikTok, or Instagram links here..."
+                        rows="1"
+                    ></textarea>
+                </div>
+                <button id="transcribeBtn" class="btn btn--primary transcribe-btn">
+                    Transcribe
+                </button>
+            </div>
+
+            <!-- Status Section -->
+            <div id="statusSection" class="status-section hidden">
+                <div class="status-container">
+                    <div class="status-spinner"></div>
+                    <div id="statusMessages" class="status-messages"></div>
+                </div>
+            </div>
+
+            <!-- Results Section -->
+            <div id="resultsSection" class="results-section hidden">
+                <div class="results-container">
+                    <div class="results-header">
+                        <h3>Transcript Ready</h3>
+                        <div class="results-meta">
+                            <span id="resultsMeta"></span>
+                        </div>
+                    </div>
+                    
+                    <div class="transcript-preview">
+                        <div id="transcriptPreview" class="transcript-content"></div>
+                    </div>
+
+                    <div class="actions">
+                        <div class="primary-actions">
+                            <button id="copySummaryBtn" class="btn btn--primary action-btn">
+                                Copy Summary
+                            </button>
+                            <button id="copyFullBtn" class="btn btn--primary action-btn">
+                                Copy Full
+                            </button>
+                        </div>
+                        
+                        <div class="secondary-actions">
+                            <button id="saveTxtBtn" class="btn btn--outline action-btn-small">
+                                Save .TXT
+                            </button>
+                            <button id="savePdfBtn" class="btn btn--outline action-btn-small">
+                                Save .PDF
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <!-- Footer Configuration -->
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="config-section">
+                    <label for="workerUrl" class="config-label">Worker URL</label>
+                    <input 
+                        type="url" 
+                        id="workerUrl" 
+                        class="config-input" 
+                        placeholder="https://your-worker.com/api"
+                    >
+                </div>
+                
+                <div class="config-section">
+                    <label for="igSessionId" class="config-label">Instagram Session ID</label>
+                    <input 
+                        type="text" 
+                        id="igSessionId" 
+                        class="config-input" 
+                        placeholder="sessionid (optional)"
+                    >
+                </div>
+                
+                <div class="config-section">
+                    <label for="igUserId" class="config-label">Instagram User ID</label>
+                    <input 
+                        type="text" 
+                        id="igUserId" 
+                        class="config-input" 
+                        placeholder="ds_user_id (optional)"
+                    >
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
